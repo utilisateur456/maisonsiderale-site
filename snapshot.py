@@ -3,7 +3,7 @@
 Telecharge produits + images et genere assets/data.json. Lance par GitHub Actions."""
 import json, os, re, urllib.request
 
-SHOP = "https://maisonsiderale.com"
+SHOP = "https://asrjks-pp.myshopify.com"
 OUT_IMG = "assets/img"
 OUT_DATA = "assets/data.json"
 
@@ -56,8 +56,12 @@ def main():
                 imgs.append(local)
             except Exception as e:
                 print("image KO", src, e)
+        vimg = {}
+        for idx, img in enumerate(p.get("images", [])):
+            for vid in img.get("variant_ids", []):
+                vimg[vid] = idx
         variants = [
-            {"t": v["title"], "p": v["price"], "a": v["available"]}
+            {"t": v["title"], "p": v["price"], "a": v["available"], "img": vimg.get(v["id"])}
             for v in p.get("variants", [])
         ]
         desc = p.get("body_html", "") or ""
