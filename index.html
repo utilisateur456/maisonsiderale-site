@@ -144,7 +144,7 @@ function drawDetail(){
 function setImg(j){curImg=j;drawDetail()}
 function q(d){qty=Math.max(1,Math.min(9,qty+d));document.getElementById('qv').textContent=qty;}
 function selVar(){const avail=cur.variants.filter(v=>v.a);const s=document.getElementById('vSel');return avail[s?+s.value:0]}
-function updPx(){document.getElementById('pxDyn').textContent=chf(selVar().p)}
+function updPx(){const v=selVar();document.getElementById('pxDyn').textContent=chf(v.p);if(v.img!=null&&cur.images[v.img]){curImg=v.img;const g=document.getElementById('gImg');if(g)g.src=cur.images[v.img];document.querySelectorAll('.thumbs img').forEach((th,j)=>th.classList.toggle('on',j===curImg));}}
 function showForm(){
   const v=selVar();const total=(parseFloat(v.p)*qty).toFixed(2);
   document.getElementById('detWrap').innerHTML=`<div id="fWrap">
