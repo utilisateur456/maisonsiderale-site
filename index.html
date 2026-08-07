@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Sidérale · Boutique ésotérique suisse</title>
+<meta name="description" content="Tarots, pendules, encens, pierres et accessoires de divination. Boutique suisse par Marco Médium. Livraison en Suisse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a1a;--bg2:#161028;--card:#1d1533;--gold:#d4af6a;--gold2:#f0d9a6;--violet:#8b6fc9;--txt:#f2eee6;--txt2:#b8b0c8;--ok:#7dd6a0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(ellipse at top,#1a1230 0%,var(--bg) 60%);color:var(--txt);font-family:'Inter',sans-serif;min-height:100vh}
+a{color:var(--gold);text-decoration:none}
+header{padding:28px 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.brand{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:var(--gold2);letter-spacing:.06em}
+.brand span{color:var(--violet)}
+header nav a{margin-left:22px;font-size:.9rem;color:var(--txt2)}
+header nav a:hover{color:var(--gold2)}
+.hero{text-align:center;padding:30px 5vw 10px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:600;color:var(--gold2)}
+.hero p{color:var(--txt2);max-width:560px;margin:14px auto 0;line-height:1.6}
+.stars{letter-spacing:.5em;color:var(--gold);opacity:.7;margin-top:18px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px;padding:44px 5vw;max-width:1280px;margin:0 auto}
+.card{background:var(--card);border:1px solid rgba(212,175,106,.18);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 34px rgba(0,0,0,.5)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;background:#241b3d}
+.card .inf{padding:16px;flex:1;display:flex;flex-direction:column;gap:8px}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:600;line-height:1.25}
+.card .px{margin-top:auto;color:var(--gold2);font-weight:600}
+.card .px small{color:var(--txt2);font-weight:400}
+#msg{padding:60px;text-align:center;color:var(--txt2)}
+.ov{position:fixed;inset:0;background:rgba(8,5,18,.88);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;z-index:50;padding:4vh 3vw}
+.ov.on{display:flex}
+.pan{background:var(--bg2);border:1px solid rgba(212,175,106,.25);border-radius:18px;max-width:960px;width:100%;padding:30px;position:relative;margin-bottom:6vh}
+.x{position:absolute;top:14px;right:18px;font-size:1.6rem;color:var(--txt2);cursor:pointer;background:none;border:none}
+.x:hover{color:var(--gold2)}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+@media(max-width:760px){.det{grid-template-columns:1fr}}
+.gal img{width:100%;border-radius:12px;aspect-ratio:1;object-fit:cover;background:#241b3d}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbs img{width:56px;height:56px;border-radius:8px;object-fit:cover;cursor:pointer;opacity:.55;border:1px solid transparent}
+.thumbs img.on{opacity:1;border-color:var(--gold)}
+.det h2{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:var(--gold2);line-height:1.2}
+.det .px{font-size:1.5rem;color:var(--gold2);font-weight:600;margin:12px 0}
+.desc{color:var(--txt2);line-height:1.65;font-size:.93rem;margin-top:10px}
+.desc h1,.desc strong{color:var(--txt);font-size:1rem}
+.desc p{margin:10px 0}
+label{display:block;font-size:.8rem;color:var(--txt2);margin:14px 0 6px}
+select,input,textarea{width:100%;background:var(--card);border:1px solid rgba(212,175,106,.25);border-radius:9px;color:var(--txt);padding:11px 12px;font-family:inherit;font-size:.92rem}
+select:focus,input:focus,textarea:focus{outline:1px solid var(--gold)}
+.qty{display:flex;align-items:center;gap:12px}
+.qty button{width:38px;height:38px;border-radius:9px;background:var(--card);border:1px solid rgba(212,175,106,.3);color:var(--gold2);font-size:1.2rem;cursor:pointer}
+.btn{display:inline-block;width:100%;text-align:center;background:linear-gradient(135deg,var(--gold),#b8934f);color:#1a1230;font-weight:600;border:none;border-radius:10px;padding:14px;font-size:1rem;cursor:pointer;margin-top:20px;font-family:inherit}
+.btn:hover{filter:brightness(1.1)}
+.btn[disabled]{opacity:.5;cursor:wait}
+.note{font-size:.78rem;color:var(--txt2);margin-top:10px;line-height:1.5}
+#fWrap h2{font-family:'Cormorant Garamond',serif;color:var(--gold2);font-weight:600;font-size:1.6rem;margin-bottom:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.okbox{text-align:center;padding:40px 10px}
+.okbox .ic{font-size:2.6rem}
+.okbox h2{font-family:'Cormorant Garamond',serif;color:var(--ok);margin:12px 0}
+.okbox p{color:var(--txt2);line-height:1.6;max-width:420px;margin:0 auto}
+footer{border-top:1px solid rgba(212,175,106,.15);margin-top:50px;padding:36px 5vw;text-align:center;color:var(--txt2);font-size:.85rem;line-height:2}
+footer .fb{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Maison <span>Sidérale</span></div>
+  <nav>
+    <a href="https://marcomedium.com/">Marco Médium</a>
+    <a href="https://wa.me/41782535452" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+</header>
+<section class="hero">
+  <h1>Les objets qui accompagnent la pratique</h1>
+  <p>Tarots, pendules, encens, pierres et textiles d'autel, choisis un par un. Commande en ligne, paiement par TWINT ou virement, livraison en Suisse.</p>
+  <div class="stars">✦ ✧ ✦</div>
+</section>
+<div id="msg">Chargement de la boutique…</div>
+<main id="grid"></main>
+<div class="ov" id="ov">
+  <div class="pan">
+    <button class="x" onclick="closeOv()">×</button>
+    <div id="detWrap"></div>
+  </div>
+</div>
+<footer>
+  <div class="fb">Maison Sidérale</div>
+  <div>Boutique ésotérique par <a href="https://marcomedium.com/">Marco Médium</a> · Suisse</div>
+  <div><a href="mailto:info@marcomedium.com">info@marcomedium.com</a> · WhatsApp <a href="https://wa.me/41782535452">+41 78 253 54 52</a></div>
+  <div>Livraison en Suisse 7 à 15 jours ouvrés · Retours acceptés sous 14 jours, écris-nous par email</div>
+  <div>© 2026 Maison Sidérale · LF1 Communications, Penthalaz</div>
+</footer>
+<script>
+let P=[],cur=null,curImg=0,qty=1;
+const grid=document.getElementById('grid'),msg=document.getElementById('msg');
+fetch('assets/data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  P=d.filter(p=>p.images&&p.images.length);msg.style.display='none';render();
+}).catch(()=>{msg.textContent='La boutique arrive très bientôt. Reviens dans un instant ✦'});
+function chf(x){return 'CHF '+parseFloat(x).toFixed(2)}
+function render(){
+  grid.innerHTML=P.map((p,i)=>`<div class="card" onclick="openP(${i})">
+    <img src="${p.images[0]}" alt="${esc(p.title)}" loading="lazy">
+    <div class="inf"><h3>${esc(p.title)}</h3>
+    <div class="px">${p.variants.length>1?'<small>dès </small>':''}${chf(p.price)}</div></div></div>`).join('');
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function openP(i){cur=P[i];curImg=0;qty=1;drawDetail();document.getElementById('ov').classList.add('on');window.scrollTo(0,0)}
+function closeOv(){document.getElementById('ov').classList.remove('on')}
+function drawDetail(){
+  const p=cur;const avail=p.variants.filter(v=>v.a);
+  document.getElementById('detWrap').innerHTML=`<div class="det">
+   <div class="gal"><img id="gImg" src="${p.images[curImg]}" alt="${esc(p.title)}">
+     <div class="thumbs">${p.images.map((im,j)=>`<img src="${im}" class="${j===curImg?'on':''}" onclick="setImg(${j})">`).join('')}</div></div>
+   <div>
+     <h2>${esc(p.title)}</h2>
+     <div class="px" id="pxDyn">${chf(avail[0]?avail[0].p:p.price)}</div>
+     ${avail.length>1?`<label>Choix</label><select id="vSel" onchange="updPx()">${avail.map((v,j)=>`<option value="${j}">${esc(v.t)}</option>`).join('')}</select>`:''}
+     <label>Quantité</label>
+     <div class="qty"><button onclick="q(-1)">−</button><span id="qv">1</span><button onclick="q(1)">+</button></div>
+     <button class="btn" onclick="showForm()">Commander</button>
+     <div class="note">Paiement par TWINT ou virement bancaire. Tu reçois les instructions par email juste après ta commande. Livraison en Suisse 7 à 15 jours ouvrés.</div>
+     <div class="desc">${p.desc}</div>
+   </div></div>`;
+}
+function setImg(j){curImg=j;drawDetail()}
+function q(d){qty=Math.max(1,Math.min(9,qty+d));document.getElementById('qv').textContent=qty;}
+function selVar(){const avail=cur.variants.filter(v=>v.a);const s=document.getElementById('vSel');return avail[s?+s.value:0]}
+function updPx(){document.getElementById('pxDyn').textContent=chf(selVar().p)}
+function showForm(){
+  const v=selVar();const total=(parseFloat(v.p)*qty).toFixed(2);
+  document.getElementById('detWrap').innerHTML=`<div id="fWrap">
+   <h2>Ta commande</h2>
+   <p style="color:var(--txt2);font-size:.9rem">${esc(cur.title)}${v.t!=='Default Title'?' · '+esc(v.t):''} × ${qty} · <strong style="color:var(--gold2)">CHF ${total}</strong></p>
+   <form id="oForm">
+     <div class="row"><div><label>Prénom *</label><input name="prenom" required></div>
+     <div><label>Nom *</label><input name="nom" required></div></div>
+     <div class="row"><div><label>Email *</label><input type="email" name="email" required></div>
+     <div><label>Téléphone</label><input name="telephone"></div></div>
+     <label>Adresse (rue et numéro) *</label><input name="adresse" required>
+     <div class="row"><div><label>NPA *</label><input name="npa" required></div>
+     <div><label>Localité *</label><input name="localite" required></div></div>
+     <label>Remarque (facultatif)</label><textarea name="remarque" rows="2"></textarea>
+     <button class="btn" id="sBtn" type="submit">Envoyer ma commande · CHF ${total}</button>
+     <div class="note">En envoyant ta commande, tu recevras un email avec les instructions de paiement TWINT ou virement. Ta commande part dès réception du paiement.</div>
+   </form></div>`;
+  document.getElementById('oForm').addEventListener('submit',sendOrder);
+}
+async function sendOrder(e){
+  e.preventDefault();const b=document.getElementById('sBtn');b.disabled=true;b.textContent='Envoi en cours…';
+  const f=new FormData(e.target);const v=selVar();const total=(parseFloat(v.p)*qty).toFixed(2);
+  const data={_subject:'Commande Maison Sidérale · '+cur.title,
+    produit:cur.title,variante:v.t,quantite:qty,total_chf:total,
+    prenom:f.get('prenom'),nom:f.get('nom'),email:f.get('email'),telephone:f.get('telephone')||'',
+    adresse:f.get('adresse'),npa:f.get('npa'),localite:f.get('localite'),remarque:f.get('remarque')||'',
+    lien_fournisseur:cur.ali?('https://www.aliexpress.com/item/'+cur.ali+'.html'):''};
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/info@marcomedium.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    if(!r.ok)throw 0;
+    document.getElementById('detWrap').innerHTML=`<div class="okbox"><div class="ic">✦</div>
+     <h2>Commande bien reçue</h2>
+     <p>Merci ${esc(f.get('prenom'))}. Tu vas recevoir un email à <strong>${esc(f.get('email'))}</strong> avec les instructions de paiement TWINT ou virement. Ta commande sera expédiée dès réception.</p>
+     <button class="btn" style="max-width:280px" onclick="closeOv()">Retour à la boutique</button></div>`;
+  }catch(err){b.disabled=false;b.textContent='Réessayer';
+    alert("L'envoi n'a pas fonctionné. Réessaie, ou commande directement par WhatsApp au +41 78 253 54 52.");}
+}
+document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
+</script>
+</body>
+</html>
