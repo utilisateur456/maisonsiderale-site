@@ -62,6 +62,9 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--gold)}
 .okbox .ic{font-size:2.6rem}
 .okbox h2{font-family:'Cormorant Garamond',serif;color:var(--ok);margin:12px 0}
 .okbox p{color:var(--txt2);line-height:1.6;max-width:420px;margin:0 auto}
+.payrow{display:flex;flex-direction:column;max-width:320px;margin:6px auto 0}
+.payrow .btn{margin-top:12px}
+.btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold2)}
 footer{border-top:1px solid rgba(212,175,106,.15);margin-top:50px;padding:36px 5vw;text-align:center;color:var(--txt2);font-size:.85rem;line-height:2}
 footer .fb{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold2)}
 </style>
@@ -76,7 +79,7 @@ footer .fb{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--g
 </header>
 <section class="hero">
   <h1>Les objets qui accompagnent la pratique</h1>
-  <p>Tarots, pendules, encens, pierres et textiles d'autel, choisis un par un. Commande en ligne, paiement par TWINT ou virement, livraison en Suisse.</p>
+  <p>Tarots, pendules, encens, pierres et textiles d'autel, choisis un par un. Commande en ligne, paiement par TWINT, PayPal ou carte, livraison en Suisse.</p>
   <div class="stars">✦ ✧ ✦</div>
 </section>
 <div id="msg">Chargement de la boutique…</div>
@@ -96,6 +99,8 @@ footer .fb{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--g
 </footer>
 <script>
 let P=[],cur=null,curImg=0,qty=1;
+const PAY_TWINT='https://go.twint.ch/1/e/tw?tw=acq.ZyMUOjPnQcG6FgTkDskeox9MUbMxm07n60GpwpqeezsfvYNMZxK3gd5UC9GjjxcX';
+const PAY_PP='https://www.paypal.com/ncp/payment/VEWS58585DEVC';
 const grid=document.getElementById('grid'),msg=document.getElementById('msg');
 fetch('assets/data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   P=d.filter(p=>p.images&&p.images.length);msg.style.display='none';render();
@@ -122,7 +127,7 @@ function drawDetail(){
      <label>Quantité</label>
      <div class="qty"><button onclick="q(-1)">−</button><span id="qv">1</span><button onclick="q(1)">+</button></div>
      <button class="btn" onclick="showForm()">Commander</button>
-     <div class="note">Paiement par TWINT ou virement bancaire. Tu reçois les instructions par email juste après ta commande. Livraison en Suisse 7 à 15 jours ouvrés.</div>
+     <div class="note">Paiement par TWINT, PayPal ou carte de crédit juste après ta commande. Livraison en Suisse 7 à 15 jours ouvrés.</div>
      <div class="desc">${p.desc}</div>
    </div></div>`;
 }
@@ -145,7 +150,7 @@ function showForm(){
      <div><label>Localité *</label><input name="localite" required></div></div>
      <label>Remarque (facultatif)</label><textarea name="remarque" rows="2"></textarea>
      <button class="btn" id="sBtn" type="submit">Envoyer ma commande · CHF ${total}</button>
-     <div class="note">En envoyant ta commande, tu recevras un email avec les instructions de paiement TWINT ou virement. Ta commande part dès réception du paiement.</div>
+     <div class="note">Après l'envoi, les boutons de paiement TWINT, PayPal et carte de crédit s'affichent. Ta commande part dès réception du paiement.</div>
    </form></div>`;
   document.getElementById('oForm').addEventListener('submit',sendOrder);
 }
@@ -162,8 +167,14 @@ async function sendOrder(e){
     if(!r.ok)throw 0;
     document.getElementById('detWrap').innerHTML=`<div class="okbox"><div class="ic">✦</div>
      <h2>Commande bien reçue</h2>
-     <p>Merci ${esc(f.get('prenom'))}. Tu vas recevoir un email à <strong>${esc(f.get('email'))}</strong> avec les instructions de paiement TWINT ou virement. Ta commande sera expédiée dès réception.</p>
-     <button class="btn" style="max-width:280px" onclick="closeOv()">Retour à la boutique</button></div>`;
+     <p>Merci ${esc(f.get('prenom'))}. Règle maintenant <strong>CHF ${total}</strong> avec l'un des moyens ci-dessous, en indiquant ton nom. Ta commande sera expédiée dès réception du paiement.</p>
+     <div class="payrow">
+       <a class="btn" href="${PAY_TWINT}" target="_blank" rel="noopener">Payer par TWINT</a>
+       <a class="btn" href="${PAY_PP}" target="_blank" rel="noopener">Payer par PayPal</a>
+       <a class="btn" href="${PAY_PP}" target="_blank" rel="noopener">Payer par carte de crédit</a>
+     </div>
+     <p class="note" style="margin-top:14px">Montant à payer : CHF ${total}. Une confirmation arrivera à ${esc(f.get('email'))}.</p>
+     <button class="btn ghost" style="max-width:280px" onclick="closeOv()">Retour à la boutique</button></div>`;
   }catch(err){b.disabled=false;b.textContent='Réessayer';
     alert("L'envoi n'a pas fonctionné. Réessaie, ou commande directement par WhatsApp au +41 78 253 54 52.");}
 }
