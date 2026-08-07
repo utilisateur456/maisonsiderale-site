@@ -46,6 +46,7 @@ header nav a:hover{color:var(--gold2)}
 .desc{color:var(--txt2);line-height:1.65;font-size:.93rem;margin-top:10px}
 .desc h1,.desc strong{color:var(--txt);font-size:1rem}
 .desc p{margin:10px 0}
+.desc *{background:none!important;color:inherit!important;font-family:inherit!important}
 label{display:block;font-size:.8rem;color:var(--txt2);margin:14px 0 6px}
 select,input,textarea{width:100%;background:var(--card);border:1px solid rgba(212,175,106,.25);border-radius:9px;color:var(--txt);padding:11px 12px;font-family:inherit;font-size:.92rem}
 select:focus,input:focus,textarea:focus{outline:1px solid var(--gold)}
@@ -64,6 +65,8 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--gold)}
 .okbox p{color:var(--txt2);line-height:1.6;max-width:420px;margin:0 auto}
 .payrow{display:flex;flex-direction:column;max-width:320px;margin:6px auto 0}
 .payrow .btn{margin-top:12px}
+.payrow.fiche{max-width:none;margin:0}
+.payrow.fiche .btn{padding:11px;font-size:.9rem}
 .btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold2)}
 footer{border-top:1px solid rgba(212,175,106,.15);margin-top:50px;padding:36px 5vw;text-align:center;color:var(--txt2);font-size:.85rem;line-height:2}
 footer .fb{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold2)}
@@ -106,6 +109,7 @@ fetch('assets/data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   P=d.filter(p=>p.images&&p.images.length);msg.style.display='none';render();
 }).catch(()=>{msg.textContent='La boutique arrive très bientôt. Reviens dans un instant ✦'});
 function chf(x){return 'CHF '+parseFloat(x).toFixed(2)}
+function clean(h){return String(h).replace(/\sstyle="[^"]*"/gi,'').replace(/\sbgcolor="[^"]*"/gi,'')}
 function render(){
   grid.innerHTML=P.map((p,i)=>`<div class="card" onclick="openP(${i})">
     <img src="${p.images[0]}" alt="${esc(p.title)}" loading="lazy">
@@ -127,8 +131,14 @@ function drawDetail(){
      <label>Quantité</label>
      <div class="qty"><button onclick="q(-1)">−</button><span id="qv">1</span><button onclick="q(1)">+</button></div>
      <button class="btn" onclick="showForm()">Commander</button>
-     <div class="note">Paiement par TWINT, PayPal ou carte de crédit juste après ta commande. Livraison en Suisse 7 à 15 jours ouvrés.</div>
-     <div class="desc">${p.desc}</div>
+     <label style="margin-top:18px">Moyens de paiement</label>
+     <div class="payrow fiche">
+       <a class="btn ghost" href="${PAY_TWINT}" target="_blank" rel="noopener">Payer par TWINT</a>
+       <a class="btn ghost" href="${PAY_PP}" target="_blank" rel="noopener">Payer par PayPal</a>
+       <a class="btn ghost" href="${PAY_PP}" target="_blank" rel="noopener">Payer par carte de crédit</a>
+     </div>
+     <div class="note">Envoie d'abord ta commande avec le bouton doré pour qu'on reçoive ton adresse, puis règle le montant avec TWINT, PayPal ou carte. Livraison en Suisse 7 à 15 jours ouvrés.</div>
+     <div class="desc">${clean(p.desc)}</div>
    </div></div>`;
 }
 function setImg(j){curImg=j;drawDetail()}
