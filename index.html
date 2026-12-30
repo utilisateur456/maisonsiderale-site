@@ -235,9 +235,8 @@ async function sendOrder(e){
     lien_fournisseur:cur.ali?('https://www.aliexpress.com/item/'+cur.ali+'.html'):''};
   const wa='https://wa.me/41782535452?text='+encodeURIComponent(`Commande Maison Sidérale\n${cur.title}${v.t!=='Default Title'?' · '+v.t:''} × ${qty}\nTotal : CHF ${total}\n\n${data.prenom} ${data.nom}\n${data.adresse}, ${data.npa} ${data.localite}\n${data.email} ${data.telephone}\n${data.remarque}`);
   try{
-    const r=await fetch('https://formsubmit.co/ajax/info@marcomedium.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-    // FormSubmit peut répondre 200 avec success:"false" (formulaire non activé)
-    if(!r.ok||String((await r.json()).success)==='false')throw 0;
+    const r=await fetch('https://formspree.io/f/xvkrygpe',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    if(!r.ok)throw 0;
     document.getElementById('detWrap').innerHTML=`<div class="okbox"><div class="ic">✦</div>
      <h2>Commande bien reçue</h2>
      <p>Merci ${esc(f.get('prenom'))}. Règle maintenant <strong>CHF ${total}</strong> avec l'un des moyens ci-dessous, en indiquant ton nom. Ta commande sera expédiée dès réception du paiement.</p>
@@ -246,7 +245,7 @@ async function sendOrder(e){
        <a class="btn" href="${PAY_PP}" target="_blank" rel="noopener">Payer par PayPal</a>
        <a class="btn" href="${PAY_PP}" target="_blank" rel="noopener">Payer par carte de crédit</a>
      </div>
-     <p class="note" style="margin-top:14px">Montant à payer : CHF ${total}. Une confirmation arrivera à ${esc(f.get('email'))}.</p>
+     <p class="note" style="margin-top:14px">Montant à payer : CHF ${total}.</p>
      <p class="note"><a href="${wa}" target="_blank" rel="noopener">Envoyer aussi ma commande par WhatsApp</a></p>
      <button class="btn ghost" style="max-width:280px" onclick="closeOv()">Retour à la boutique</button></div>`;
   }catch(err){b.disabled=false;b.textContent='Réessayer';
