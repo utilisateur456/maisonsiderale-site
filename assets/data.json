@@ -19,45 +19,6 @@
   "ali": "1005003981875403"
  },
  {
-  "handle": "diffuseur-parfum-voiture-talisman",
-  "title": "Le Talisman de Route. Diffuseur de parfum à suspendre",
-  "desc": "<h1><strong>L'essentiel</strong></h1>\n<p>Ta voiture, c'est la seule pièce de ta maison qui traverse le monde. Les embouteillages, les trajets trop tôt le matin, les gens qui klaxonnent pour exister — tout ça reste dehors. Dedans, c'est ton territoire.</p>\n<p>Un petit flacon de verre, un bouchon de bois, un cordon. Suspendu au rétroviseur, il diffuse lentement, pendant des semaines. Pas un désodorisant : une présence.</p>\n<p><strong>Détails</strong> · Flacon en verre 8 ml · Bouchon en bois naturel, diffusion lente · Cordon à suspendre au rétroviseur · Tient plusieurs semaines · 4 fragrances au choix</p>\n<p><br></p>\n<p><br></p>",
-  "price": "19.90",
-  "variants": [
-   {
-    "t": "Éclipse fruité chaud",
-    "p": "19.90",
-    "a": true,
-    "img": null
-   },
-   {
-    "t": "Minuit ambre sombre",
-    "p": "19.90",
-    "a": true,
-    "img": null
-   },
-   {
-    "t": "Aube floral clair",
-    "p": "19.90",
-    "a": true,
-    "img": null
-   },
-   {
-    "t": "Solstice doré floral",
-    "p": "19.90",
-    "a": true,
-    "img": null
-   }
-  ],
-  "images": [
-   "assets/img/diffuseur-parfum-voiture-talisman-1.webp",
-   "assets/img/diffuseur-parfum-voiture-talisman-2.webp",
-   "assets/img/diffuseur-parfum-voiture-talisman-3.webp",
-   "assets/img/diffuseur-parfum-voiture-talisman-4.webp"
-  ],
-  "ali": "1005009093173393"
- },
- {
   "handle": "prisme-suncatcher-7-chakras",
   "title": "Le Faiseur d'Arcs-en-ciel · Prisme Sidéral 7 Chakras",
   "desc": "<h1><strong>L'essentiel</strong></h1>\n<p>Il y a des objets qui décorent, et des objets qui transforment. Celui-ci prend la lumière du matin et la rend en arcs-en-ciel sur tes murs.</p>\n<p>Sept pierres, sept chakras, un prisme de cristal. À suspendre à la fenêtre qui reçoit le plus de soleil — et à laisser faire.</p>\n<p><strong>Détails</strong> · Prisme en cristal à facettes · 7 pierres correspondant aux 7 chakras · À suspendre (fenêtre, véranda, rétroviseur) · Effet maximal en lumière directe</p>\n<p><br></p>\n<p><br></p>",
@@ -243,69 +204,6 @@
    "assets/img/bracelet-onyx-protection-6.webp"
   ],
   "ali": "32793358319"
- },
- {
-  "handle": "transparent-robougie-aromatherapie-cire-soja",
-  "title": "Bougie d'aromathérapie en cire de soja",
-  "desc": "<h1>L'essentiel</h1>\n<div>\n<div>\n<div>\n<div>\n<div>\n<div>\n<div>\n<div>\n<div style=\"font-family: 'Open Sans', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: normal; text-align: start; white-space: normal; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); margin: 0px; padding: 0px 0px 0px 0em; padding-bottom: 0px; padding-top: 0px; padding-right: 0px;\" id=\"offer-template-0\" align=\"start\">\n<p>Certains allument une bougie pour l'ambiance. Toi, tu sais que la flamme marque le début de quelque chose : un tirage, une intention, ou simplement la fin d'une journée qui n'en méritait pas autant.</p>\n<p>Cire de soja naturelle, combustion lente et propre, parfum discret qui ne couvre pas, il accompagne.</p>\n<p><strong>Détails</strong> · Cire de soja naturelle · Contenant en verre transparent réutilisable · Combustion propre, sans fumée noire · Idéale pour méditation, tirages ou rituels du soir</p>\n         </div>\n</div>\n<div> </div>\n</div>\n<div> </div>\n</div>\n</div>\n<div> </div>\n</div>\n</div>\n</div>\n</div>",
-  "price": "29.90",
-  "variants": [
-   {
-    "t": "FEU DE BOIS",
-    "p": "29.90",
-    "a": true,
-    "img": 6
-   },
-   {
-    "t": "ROSE",
-    "p": "29.90",
-    "a": true,
-    "img": 7
-   },
-   {
-    "t": "JASMIN",
-    "p": "29.90",
-    "a": true,
-    "img": 8
-   },
-   {
-    "t": "AMBRE",
-    "p": "29.90",
-    "a": true,
-    "img": 9
-   },
-   {
-    "t": "SANTAL",
-    "p": "29.90",
-    "a": true,
-    "img": 3
-   },
-   {
-    "t": "BAIES",
-    "p": "29.90",
-    "a": true,
-    "img": 4
-   },
-   {
-    "t": "FIGUIER",
-    "p": "29.90",
-    "a": true,
-    "img": 5
-   }
-  ],
-  "images": [
-   "assets/img/transparent-robougie-aromatherapie-cire-soja-1.webp",
-   "assets/img/transparent-robougie-aromatherapie-cire-soja-2.webp",
-   "assets/img/transparent-robougie-aromatherapie-cire-soja-3.webp",
-   "assets/img/transparent-robougie-aromatherapie-cire-soja-4.webp",
-   "assets/img/transparent-robougie-aromatherapie-cire-soja-5.webp",
-   "assets/img/transparent-robougie-aromatherapie-cire-soja-6.webp",
-   "assets/img/transparent-robougie-aromatherapie-cire-soja-7.webp",
-   "assets/img/transparent-robougie-aromatherapie-cire-soja-8.webp",
-   "assets/img/transparent-robougie-aromatherapie-cire-soja-9.webp",
-   "assets/img/transparent-robougie-aromatherapie-cire-soja-10.webp"
-  ],
-  "ali": "1005010430227876"
  },
  {
   "handle": "pochette-velours-main-hamsa",
