@@ -98,9 +98,11 @@ footer .fb{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--g
   <div>Boutique ésotérique par <a href="https://marcomedium.com/">Marco Médium</a> · Suisse</div>
   <div><a href="mailto:info@marcomedium.com">info@marcomedium.com</a> · WhatsApp <a href="https://wa.me/41782535452">+41 78 253 54 52</a></div>
   <div>Livraison en Suisse 7 à 15 jours ouvrés · Retours acceptés sous 14 jours, écris-nous par email</div>
-  <div>© 2026 Maison Sidérale</div>
+  <div>© 2026 - <span id="cy">2027</span> Maison Sidérale</div>
 </footer>
 <script>
+// L'année de demain : la date de fin avance donc dès le 31 décembre
+document.getElementById('cy').textContent=Math.max(2027,new Date(Date.now()+864e5).getFullYear());
 let P=[],cur=null,curImg=0,qty=1;
 const PAY_TWINT='https://go.twint.ch/1/e/tw?tw=acq.ZyMUOjPnQcG6FgTkDskeox9MUbMxm07n60GpwpqeezsfvYNMZxK3gd5UC9GjjxcX';
 const PAY_PP='https://www.paypal.com/ncp/payment/VEWS58585DEVC';
