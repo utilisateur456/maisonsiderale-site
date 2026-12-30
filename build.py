@@ -78,7 +78,7 @@ def product_page(p, style, footer):
 <body>
 <header>
   <a class="brand" href="/">Maison <span>Sidérale</span></a>
-  <nav><a href="/">Boutique</a><a href="https://wa.me/41782535452" target="_blank" rel="noopener">WhatsApp</a></nav>
+  <nav><a href="/">Boutique</a><a href="mailto:info@maisonsiderale.com">Contact</a></nav>
 </header>
 <main class="page">
 <nav class="fil"><a href="/">Boutique</a> · {esc(s["group"])}</nav>
@@ -119,7 +119,7 @@ def main():
     meta = ("Boutique ésotérique en ligne en Suisse : tarots, pendules, encens, pierres et nappes d'autel. "
             "Paiement par TWINT, PayPal ou carte.")
     store = ld({"@type": "OnlineStore", "@id": URL + "#boutique", "name": "Maison Sidérale", "url": URL,
-                "description": meta, "email": "info@marcomedium.com", "telephone": "+41782535452",
+                "description": meta, "email": "info@maisonsiderale.com",
                 "areaServed": {"@type": "Country", "name": "CH"},
                 "founder": {"@type": "Person", "name": "Marco Médium", "url": "https://marcomedium.com/"}})
     index = between(index, "seo", head(title, meta, URL, SHOWN[0]["images"][0]) + "\n" + store)

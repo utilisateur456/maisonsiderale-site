@@ -14,7 +14,7 @@
 <meta property="og:description" content="Boutique ésotérique en ligne en Suisse : tarots, pendules, encens, pierres et nappes d&#x27;autel. Paiement par TWINT, PayPal ou carte.">
 <meta property="og:url" content="https://maisonsiderale.com/">
 <meta property="og:image" content="https://maisonsiderale.com/assets/img/tarot-rider-waite-dore-1.webp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "@id": "https://maisonsiderale.com/#boutique", "name": "Maison Sidérale", "url": "https://maisonsiderale.com/", "description": "Boutique ésotérique en ligne en Suisse : tarots, pendules, encens, pierres et nappes d'autel. Paiement par TWINT, PayPal ou carte.", "email": "info@marcomedium.com", "telephone": "+41782535452", "areaServed": {"@type": "Country", "name": "CH"}, "founder": {"@type": "Person", "name": "Marco Médium", "url": "https://marcomedium.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "@id": "https://maisonsiderale.com/#boutique", "name": "Maison Sidérale", "url": "https://maisonsiderale.com/", "description": "Boutique ésotérique en ligne en Suisse : tarots, pendules, encens, pierres et nappes d'autel. Paiement par TWINT, PayPal ou carte.", "email": "info@maisonsiderale.com", "areaServed": {"@type": "Country", "name": "CH"}, "founder": {"@type": "Person", "name": "Marco Médium", "url": "https://marcomedium.com/"}}</script>
 <!-- /seo -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -97,7 +97,7 @@ footer .fb{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--g
   <div class="brand">Maison <span>Sidérale</span></div>
   <nav>
     <a href="https://marcomedium.com/">Marco Médium</a>
-    <a href="https://wa.me/41782535452" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="mailto:info@maisonsiderale.com">Contact</a>
   </nav>
 </header>
 <section class="hero">
@@ -142,7 +142,7 @@ footer .fb{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--g
   <h3>Comment payer ?</h3>
   <p>Par TWINT, PayPal ou carte de crédit. Tu envoies d'abord ta commande avec ton adresse, puis tu règles le montant affiché.</p>
   <h3>Puis-je retourner un article ?</h3>
-  <p>Oui, les retours sont acceptés sous 14 jours. Écris à <a href="mailto:info@marcomedium.com">info@marcomedium.com</a>.</p>
+  <p>Oui, les retours sont acceptés sous 14 jours. Écris à <a href="mailto:info@maisonsiderale.com">info@maisonsiderale.com</a>.</p>
 </section>
 <div class="ov" id="ov">
   <div class="pan">
@@ -153,7 +153,7 @@ footer .fb{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--g
 <footer>
   <div class="fb">Maison Sidérale</div>
   <div>Boutique ésotérique par <a href="https://marcomedium.com/">Marco Médium</a> · Suisse</div>
-  <div><a href="mailto:info@marcomedium.com">info@marcomedium.com</a> · WhatsApp <a href="https://wa.me/41782535452">+41 78 253 54 52</a></div>
+  <div><a href="mailto:info@maisonsiderale.com">info@maisonsiderale.com</a></div>
   <div>Livraison en Suisse 7 à 15 jours ouvrés · Retours acceptés sous 14 jours, écris-nous par email</div>
   <div>© 2026 - <span id="cy">2027</span> Maison Sidérale</div>
 </footer>
@@ -231,7 +231,7 @@ async function sendOrder(e){
     prenom:f.get('prenom'),nom:f.get('nom'),email:f.get('email'),telephone:f.get('telephone')||'',
     adresse:f.get('adresse'),npa:f.get('npa'),localite:f.get('localite'),remarque:f.get('remarque')||'',
     lien_fournisseur:cur.ali?('https://www.aliexpress.com/item/'+cur.ali+'.html'):''};
-  const wa='https://wa.me/41782535452?text='+encodeURIComponent(`Commande Maison Sidérale\n${cur.title}${v.t!=='Default Title'?' · '+v.t:''} × ${qty}\nTotal : CHF ${total}\n\n${data.prenom} ${data.nom}\n${data.adresse}, ${data.npa} ${data.localite}\n${data.email} ${data.telephone}\n${data.remarque}`);
+  const mail='mailto:info@maisonsiderale.com?subject='+encodeURIComponent('Commande Maison Sidérale · '+cur.title)+'&body='+encodeURIComponent(`${cur.title}${v.t!=='Default Title'?' · '+v.t:''} × ${qty}\nTotal : CHF ${total}\n\n${data.prenom} ${data.nom}\n${data.adresse}, ${data.npa} ${data.localite}\n${data.email} ${data.telephone}\n${data.remarque}`);
   try{
     const r=await fetch('https://formspree.io/f/xvkrygpe',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
     if(!r.ok)throw 0;
@@ -244,10 +244,9 @@ async function sendOrder(e){
        <a class="btn" href="${PAY_PP}" target="_blank" rel="noopener">Payer par carte de crédit</a>
      </div>
      <p class="note" style="margin-top:14px">Montant à payer : CHF ${total}.</p>
-     <p class="note"><a href="${wa}" target="_blank" rel="noopener">Envoyer aussi ma commande par WhatsApp</a></p>
      <button class="btn ghost" style="max-width:280px" onclick="closeOv()">Retour à la boutique</button></div>`;
   }catch(err){b.disabled=false;b.textContent='Réessayer';
-    document.getElementById('oErr').innerHTML=`Ta commande n'est pas partie. <a href="${wa}" target="_blank" rel="noopener">Envoie-la par WhatsApp</a>, elle est déjà rédigée.`;}
+    document.getElementById('oErr').innerHTML=`Ta commande n'est pas partie. <a href="${mail}">Envoie-la par email</a>, elle est déjà rédigée.`;}
 }
 document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
 </script>
