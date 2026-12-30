@@ -219,38 +219,33 @@ function showForm(){
      <div class="row"><div><label>NPA *</label><input name="npa" required></div>
      <div><label>Localité *</label><input name="localite" required></div></div>
      <label>Remarque (facultatif)</label><textarea name="remarque" rows="2"></textarea>
-     <button class="btn" id="sBtn" type="submit">Envoyer ma commande · CHF ${total}</button>
-     <p id="oErr" role="alert"></p>
-     <div class="note">Après l'envoi, les boutons de paiement TWINT, PayPal et carte de crédit s'affichent. Ta commande part dès réception du paiement.</div>
+     <button class="btn" id="sBtn" type="submit">Envoyer ma commande par WhatsApp · CHF ${total}</button>
+     <div class="note">WhatsApp s'ouvre avec ta commande déjà rédigée. Pas de WhatsApp ? Tu pourras l'envoyer par email à l'étape suivante, puis payer par TWINT, PayPal ou carte.</div>
    </form></div>`;
   document.getElementById('oForm').addEventListener('submit',sendOrder);
 }
-async function sendOrder(e){
-  e.preventDefault();const b=document.getElementById('sBtn');b.disabled=true;b.textContent='Envoi en cours…';
-  const f=new FormData(e.target);const v=selVar();const total=(parseFloat(v.p)*qty).toFixed(2);
-  const data={_subject:'Commande Maison Sidérale · '+cur.title,
-    produit:cur.title,variante:v.t,quantite:qty,total_chf:total,
-    prenom:f.get('prenom'),nom:f.get('nom'),email:f.get('email'),telephone:f.get('telephone')||'',
-    adresse:f.get('adresse'),npa:f.get('npa'),localite:f.get('localite'),remarque:f.get('remarque')||'',
-    lien_fournisseur:cur.ali?('https://www.aliexpress.com/item/'+cur.ali+'.html'):''};
-  const wa='https://wa.me/41782535452?text='+encodeURIComponent(`Commande Maison Sidérale\n${cur.title}${v.t!=='Default Title'?' · '+v.t:''} × ${qty}\nTotal : CHF ${total}\n\n${data.prenom} ${data.nom}\n${data.adresse}, ${data.npa} ${data.localite}\n${data.email} ${data.telephone}\n${data.remarque}`);
-  try{
-    const r=await fetch('https://formsubmit.co/ajax/info@marcomedium.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-    // FormSubmit peut répondre 200 avec success:"false" (formulaire non activé)
-    if(!r.ok||String((await r.json()).success)==='false')throw 0;
-    document.getElementById('detWrap').innerHTML=`<div class="okbox"><div class="ic">✦</div>
-     <h2>Commande bien reçue</h2>
-     <p>Merci ${esc(f.get('prenom'))}. Règle maintenant <strong>CHF ${total}</strong> avec l'un des moyens ci-dessous, en indiquant ton nom. Ta commande sera expédiée dès réception du paiement.</p>
+function sendOrder(e){
+  e.preventDefault();
+  const f=new FormData(e.target),g=k=>(f.get(k)||'').trim();const v=selVar();const total=(parseFloat(v.p)*qty).toFixed(2);
+  const txt=[`Commande Maison Sidérale`,`${cur.title}${v.t!=='Default Title'?' · '+v.t:''} × ${qty}`,`Total : CHF ${total}`,'',
+    `${g('prenom')} ${g('nom')}`,`${g('adresse')}, ${g('npa')} ${g('localite')}`,g('email'),g('telephone'),g('remarque')].join('\n').trim();
+  const wa='https://wa.me/41782535452?text='+encodeURIComponent(txt);
+  const mail='mailto:info@marcomedium.com?subject='+encodeURIComponent('Commande Maison Sidérale · '+cur.title)+'&body='+encodeURIComponent(txt);
+  window.open(wa,'_blank','noopener');
+  document.getElementById('detWrap').innerHTML=`<div class="okbox"><div class="ic">✦</div>
+     <h2>Plus que deux étapes</h2>
+     <p><strong>1.</strong> Envoie le message WhatsApp qui vient de s'ouvrir, ta commande y est déjà rédigée. Rien ne s'est ouvert ?</p>
+     <div class="payrow">
+       <a class="btn" href="${wa}" target="_blank" rel="noopener">Envoyer par WhatsApp</a>
+       <a class="btn ghost" href="${mail}">Envoyer par email</a>
+     </div>
+     <p style="margin-top:22px"><strong>2.</strong> Règle <strong>CHF ${total}</strong> en indiquant ton nom. Ta commande part dès réception du paiement.</p>
      <div class="payrow">
        <a class="btn" href="${PAY_TWINT}" target="_blank" rel="noopener">Payer par TWINT</a>
        <a class="btn" href="${PAY_PP}" target="_blank" rel="noopener">Payer par PayPal</a>
        <a class="btn" href="${PAY_PP}" target="_blank" rel="noopener">Payer par carte de crédit</a>
      </div>
-     <p class="note" style="margin-top:14px">Montant à payer : CHF ${total}. Une confirmation arrivera à ${esc(f.get('email'))}.</p>
-     <p class="note"><a href="${wa}" target="_blank" rel="noopener">Envoyer aussi ma commande par WhatsApp</a></p>
      <button class="btn ghost" style="max-width:280px" onclick="closeOv()">Retour à la boutique</button></div>`;
-  }catch(err){b.disabled=false;b.textContent='Réessayer';
-    document.getElementById('oErr').innerHTML=`Ta commande n'est pas partie. <a href="${wa}" target="_blank" rel="noopener">Envoie-la par WhatsApp</a>, elle est déjà rédigée.`;}
 }
 document.getElementById('ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
 </script>
